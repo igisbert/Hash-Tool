@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hash tool</title>
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+
+    <link href="./style.css" type="text/css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Hash tool</h1>
+    </header>
+    <main>
+      <div class="container">
+        <div class="compare">
+          <h2>Comparar hashes</h2>
+
+          <div class="input-group">
+            <input
+            required =""
+              type="text"
+              name="text"
+              autocomplete="off"
+              class="input"
+              id="hash1"
+            />
+            <label class="user-label">Primer hash</label>
+          </div>
+
+          <div class="input-group">
+            <input
+            required =""
+              type="text"
+              name="text"
+              autocomplete="off"
+              class="input"
+              id="hash2"
+            />
+            <label class="user-label">Segundo hash</label>
+          </div>
+
+          <div class="button-container">
+            <button id="compare" class="button">Comparar</button>
+          </div>
+
+          <div class="result">
+            <p id="result">&nbsp;</p>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="hash">
+          <h2>Generar hash</h2>
+          <div class="input-group flex">
+            <input
+              required =""
+              type="text"
+              name="text"
+              autocomplete="off"
+              class="input"
+              id="string"
+            />
+            <label class="user-label">Texto a hashear</label>
+            <div class="button-container">
+              <button id="gen" class="button">Hashear</button>
+            </div>
+          </div>
+        
+          <div class="separation">
+            ⬤ 
+          </div>
+
+          <div class="input-group">
+            <input
+              required =""
+              type="file"
+              name="file"
+              autocomplete="off"
+              class="input"
+              id="file"
+            />
+            <label class="user-label">Hash</label>
+          </div>
+          <div id="createdHashes" class="createdHashes"></div>
+        </div>
+      </div>
+    </main>
+
+    <script src="./renderer.js"></script>
+    <script src="./compareHashes.js"></script>
+    <script src="./generateHashes.js"></script>
+  </body>
+</html>

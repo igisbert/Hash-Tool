@@ -1,0 +1,360 @@
+:root {
+  --primary-color: #1a1a1a;
+  --secondary-color: #bab798;
+  --secondary-color-opaque: #bab79863;
+  --radius: 0.5rem;
+}
+
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'Ubuntu';
+  font-style: normal;
+  font-weight: 400;
+  src: url(../resources/Ubuntu-Regular.woff2) format('woff2');
+}
+
+/* Add styles here to customize the appearance of your app */
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Ubuntu';
+  color: var(--secondary-color);
+  background-color: var(--primary-color);
+  min-height: 100vh;
+  scrollbar-color: var(--secondary-color) #232e33;
+}
+
+body::-webkit-scrollbar {
+  width: 0.5rem;
+}
+
+body::-webkit-scrollbar-track {
+  background: #232e33;
+  border-radius: 16px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 0.5rem;
+}
+
+header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 3rem;
+
+  & h1 {
+    font-size: 4rem;
+  }
+}
+
+main {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  flex: 1;
+  display: flex;
+  max-width: 1200px;
+  padding: 2rem 0;
+  justify-content: space-around;
+}
+
+.compare {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 2rem;
+  align-items: center;
+  gap: 2rem;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  border: solid 2px var(--secondary-color);
+  border-radius: var(--radius);
+  background: none;
+  padding: 1rem;
+  font-size: 1.2rem;
+  color: var(--secondary-color);
+  transition: border 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.user-label {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.2rem;
+  color: var(--secondary-color-opaque);
+  pointer-events: none;
+  transform: translateY(1rem);
+  transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.input:focus,
+input:valid {
+  outline: none;
+  /*   border: 1.5px solid #1a73e8;
+ */
+}
+
+.input:focus ~ label,
+input:valid ~ label {
+  transform: translateY(-50%) scale(0.8);
+  background-color: var(--primary-color);
+  padding: 0 0.2em;
+  color: var(--secondary-color);
+}
+
+.button {
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+  color: var(--secondary-color);
+  background: transparent;
+  cursor: pointer;
+  transition: ease-out 0.5s;
+  border: 2px solid var(--secondary-color);
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 0 var(--secondary-color);
+}
+
+.button:hover {
+  color: var(--primary-color);
+  box-shadow: inset 0 -100px 0 0 var(--secondary-color);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.result {
+  font-size: 1.5rem;
+}
+
+.shake {
+  -webkit-animation: shake-horizontal 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+  animation: shake-horizontal 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) both;
+}
+@-webkit-keyframes shake-horizontal {
+  0%,
+  100% {
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70% {
+    -webkit-transform: translateX(-5px);
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60% {
+    -webkit-transform: translateX(5px);
+    transform: translateX(5px);
+  }
+  80% {
+    -webkit-transform: translateX(4px);
+    transform: translateX(4px);
+  }
+  90% {
+    -webkit-transform: translateX(-4px);
+    transform: translateX(-4px);
+  }
+}
+@keyframes shake-horizontal {
+  0%,
+  100% {
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+  }
+  10%,
+  30%,
+  50%,
+  70% {
+    -webkit-transform: translateX(-5px);
+    transform: translateX(-5px);
+  }
+  20%,
+  40%,
+  60% {
+    -webkit-transform: translateX(5px);
+    transform: translateX(5px);
+  }
+  80% {
+    -webkit-transform: translateX(4px);
+    transform: translateX(4px);
+  }
+  90% {
+    -webkit-transform: translateX(-4px);
+    transform: translateX(-4px);
+  }
+}
+
+.success {
+  color: #60b12d;
+}
+.error {
+  color: #d75a4d;
+}
+
+.divider {
+  height: 100%;
+  width: 0.5rem;
+  background-color: var(--secondary-color);
+  border-radius: 1rem;
+  transition: all 300ms ease-in-out;
+  display: none;
+}
+
+.hash {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  padding: 0 2rem;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+}
+
+.createdHashes {
+  width: 100%;
+  word-break: break-all;
+}
+
+.hash-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  padding: 0.5rem 0;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  font-size: 1.2rem;
+}
+
+/* .hash-type-and-content{
+  width: 82%;
+} */
+
+.hash-type {
+  font-weight: bold;
+  padding-right: 0.5rem;
+}
+
+.copy-button {
+  cursor: pointer;
+  background: none;
+  padding: 0.5rem;
+  color: var(--secondary-color);
+  transition:
+    border 300ms,
+    color 300ms;
+  border: 3px solid;
+  border-radius: 50%;
+}
+
+.copy-button svg {
+  aspect-ratio: 1;
+  width: 1rem;
+}
+
+.copied {
+  border-color: #60b12d;
+  color: #60b12d;
+}
+
+.flex{
+  display: flex;
+    gap: 1rem;
+}
+
+.separation {
+  color: var(--secondary-color);
+  font-size: 2.5rem;
+  font-weight: bold;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.separation::before {
+  content: '';
+  font-weight: bold;
+  background-color: var(--secondary-color);
+  width: 10rem;
+  height: 0.3rem;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.separation::after {
+  content: '';
+  font-weight: bold;
+  background-color: var(--secondary-color);
+  width: 10rem;
+  height: 0.3rem;
+  border-radius: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.slide-in-bottom {
+  -webkit-animation: slide-in-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  animation: slide-in-bottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+input[type="file"] {
+  /* display: none; */
+}
+
+/* ----------------------------------------------
+ * Generated by Animista on 2023-11-17 4:8:59
+ * Licensed under FreeBSD License.
+ * See http://animista.net/license for more info. 
+ * w: http://animista.net, t: @cssanimista
+ * ---------------------------------------------- */
+
+@-webkit-keyframes slide-in-bottom {
+  0% {
+    -webkit-transform: translateY(1000px);
+    transform: translateY(1000px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes slide-in-bottom {
+  0% {
+    -webkit-transform: translateY(1000px);
+    transform: translateY(1000px);
+    opacity: 0;
+  }
+  100% {
+    -webkit-transform: translateY(0);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

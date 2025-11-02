@@ -1,0 +1,31 @@
+{
+  "name": "hash-tool",
+  "version": "1.0.0",
+  "description": "A tiny hash tool",
+  "main": "./src/main.js",
+  "author": "Zenit",
+  "homepage": "",
+  "scripts": {
+    "format": "prettier --write .",
+    "lint": "eslint --ext .js .",
+    "dev": "electron .",
+    "postinstall": "electron-builder install-app-deps",
+    "build:win": "electron-builder --win --config",
+    "build:mac": "electron-builder --mac --config",
+    "build:linux": "electron-builder --linux --config"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^2.0.0",
+    "@electron-toolkit/utils": "^2.0.0",
+    "crypto-js": "^4.2.0",
+    "js-sha3": "^0.9.2"
+  },
+  "devDependencies": {
+    "@electron-toolkit/eslint-config": "^1.0.1",
+    "@electron-toolkit/eslint-config-prettier": "^1.0.1",
+    "electron": "^25.6.0",
+    "electron-builder": "^24.6.3",
+    "eslint": "^8.47.0",
+    "prettier": "^3.0.2"
+  }
+}
