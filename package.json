@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A tiny hash tool",
   "main": "./src/main.js",
-  "author": "Zenit",
+  "author": "igisbert",
   "homepage": "",
   "scripts": {
     "format": "prettier --write .",
